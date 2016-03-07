@@ -1,3 +1,5 @@
 [在线版原版链接](http://aosabook.org/en/llvm.html)
 
 > This chapter discusses some of the design decisions that shaped LLVM<sup>1</sup>, an umbrella project that hosts and develops a set of close-knit low-level toolchain components (e.g., assemblers, compilers, debuggers, etc.), which are designed to be compatible with existing tools typically used on Unix systems. The name "LLVM" was once an acronym, but is now just a brand for the umbrella project. While LLVM provides some unique capabilities, and is known for some of its great tools (e.g., the Clang compiler<sup>2</sup>, a C/C++/Objective-C compiler which provides a number of benefits over the GCC compiler), the main thing that sets LLVM apart from other compilers is its internal architecture.
+
+这一章节讨论了一些对 LLVM 有重大影响的设计决策。LLVM 是涵盖一系列紧密结合的底层工具链组件（比如汇编器、编译器、调试器等）的维护和开发的总项目，设计目标是与现有的工具兼容，特别是 Unix 系统的工具。"LLVM" 这个名字曾是缩写词，但是现在仅作为这个总项目的品牌名。虽然 LLVM 提供了一些独特的功能，并且因其优秀的工具而出名（比如 Clang 编译器，一个比 GCC 提供更多好处的 C/C++/Objective-C 的编译器），但 LLVM 的内部架构才是它与其它编译器有所不同的主要原因。
