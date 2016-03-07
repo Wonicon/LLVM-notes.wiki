@@ -8,4 +8,4 @@
 - [ ] LLVM 源码分析
 
 ---
-<b id="f1">1.</b> 以[网页版](http://aosabook.org/en/llvm.html)的\<p\> tag数量为准，并以此为单位进行翻译(~~去掉了作者名的\<p\> tag~~)
+<span id="f1">1.</span> 以[网页版](http://aosabook.org/en/llvm.html)的\<p\> tag数量为准，并以此为单位进行翻译(~~去掉了作者名的\<p\> tag~~)
