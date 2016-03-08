@@ -4,8 +4,8 @@
 
 ## 进度
 
-- [ ] AOSA-LLVM 翻译 (4 / 70)<sup>[1](#f1)</sup>
+- [ ] AOSA-LLVM 翻译 (4 / 70)<sup>[1](#user-content-f1)</sup>
 - [ ] LLVM 源码分析
 
 ---
-<span id="f1">1.</span> 以[网页版](http://aosabook.org/en/llvm.html)的\<p\> tag数量为准，并以此为单位进行翻译(~~去掉了作者名的\<p\> tag~~)
+<a name="f1">1.</a> 以[网页版](http://aosabook.org/en/llvm.html)的\<p\> tag数量为准，并以此为单位进行翻译(~~去掉了作者名的\<p\> tag~~)
