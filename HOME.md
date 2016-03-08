@@ -4,7 +4,7 @@
 
 ## 进度
 
-- [ ] AOSA-LLVM 翻译 (1 / 70)<sup>[1](#f1)</sup>
+- [ ] AOSA-LLVM 翻译 (2 / 70)<sup>[1](#f1)</sup>
 - [ ] LLVM 源码分析
 
 ---
