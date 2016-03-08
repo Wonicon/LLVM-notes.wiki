@@ -35,3 +35,11 @@
 三段模型同样能很好地适用于解释器和 JIT 编译器。Java 虚拟机（JVM）也是这一模型的具体实现。JVM 采用 Java 字节码作为前端和优化器之间的接口。
 
 ### 11.1.1. Implications of this Design / 三段式设计的启示
+
+> The most important win of this classical design comes when a compiler decides to support multiple source languages or target architectures. If the compiler uses a common code representation in its optimizer, then a front end can be written for any language that can compile to it, and a back end can be written for any target that can compile from it, as shown in Figure 11.2.
+
+当编译器希望支持多种语言或目标架构时，经典的三段设计的价值就凸显出来了。如果编译器在优化器中使用通用代码表示，那么就能为任何语言编写前端，为任何目标编写后端，只要它们能转化到通用代码或者由通用代码生成，如[图 11.2](#user-content-img-11-2)所示。
+
+![retargetability](http://aosabook.org/images/llvm/RetargetableCompiler.png)
+
+<a name="img-11-2">图 11-2</a> : Retargetablity
