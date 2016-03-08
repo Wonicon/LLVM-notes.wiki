@@ -5,3 +5,5 @@
 这一章节讨论了一些对 LLVM 有重大影响的设计决策。LLVM 是涵盖一系列紧密结合的底层工具链组件（比如汇编器、编译器、调试器等）的维护和开发的总项目，设计目标是与现有的工具兼容，特别是 Unix 系统的工具。"LLVM" 这个名字曾是缩写词，但是现在仅作为这个总项目的品牌名。虽然 LLVM 提供了一些独特的功能，并且因其优秀的工具而出名（比如 Clang 编译器，一个比 GCC 提供更多好处的 C/C++/Objective-C 的编译器），但 LLVM 的内部架构才是它与其它编译器有所不同的主要原因。
 
 > From its beginning in December 2000, LLVM was designed as a set of reusable libraries with well-defined interfaces [LA04]. At the time, open source programming language implementations were designed as special-purpose tools which usually had monolithic executables. For example, it was very difficult to reuse the parser from a static compiler (e.g., GCC) for doing static analysis or refactoring. While scripting languages often provided a way to embed their runtime and interpreter into larger applications, this runtime was a single monolithic lump of code that was included or excluded. There was no way to reuse pieces, and very little sharing across language implementation projects.
+
+从 2000 年 12 月开始，LLVM 被设计成一组接口明晰的的可复用库。当时，编程语言的开源实现被设计成专用工具，通常有单体的可执行文件。这样不利于复用静态编译器（比如 GCC）的语法分析器，比如，在静态分析和代码重构时。虽然脚本语言经常提供手段，将它们的运行时和解释器嵌入更大规模的应用中，但是它们的运行时也是不可分的、臃肿的代码，要么整块包含，要么一点都不包含。没有办法复用这些实现的部分功能，同时语言的实现工程之间进行共享也是极少的。
