@@ -7,3 +7,7 @@
 > From its beginning in December 2000, LLVM was designed as a set of reusable libraries with well-defined interfaces [LA04]. At the time, open source programming language implementations were designed as special-purpose tools which usually had monolithic executables. For example, it was very difficult to reuse the parser from a static compiler (e.g., GCC) for doing static analysis or refactoring. While scripting languages often provided a way to embed their runtime and interpreter into larger applications, this runtime was a single monolithic lump of code that was included or excluded. There was no way to reuse pieces, and very little sharing across language implementation projects.
 
 从 2000 年 12 月开始，LLVM 的目标是成为一组接口清晰的的可复用库。当时，开源编程语言的实现功能单一，通常有单体的可执行文件。在静态分析和代码重构时，这样不利于复用静态编译器（比如 GCC）的语法分析器。虽然脚本语言经常提供手段，将它们的运行时和解释器嵌入更大规模的应用中，但是它们的运行时也是不可拆分的、臃肿的代码，只能整体包含。当时没有办法复用这些实现的部分功能，同时语言的实现工程之间也极少进行共享。
+
+> Beyond the composition of the compiler itself, the communities surrounding popular language implementations were usually strongly polarized: an implementation usually provided either a traditional static compiler like GCC, Free Pascal, and FreeBASIC, or it provided a runtime compiler in the form of an interpreter or Just-In-Time (JIT) compiler. It was very uncommon to see language implementation that supported both, and if they did, there was usually very little sharing of code.
+
+除了编译器本身的组合问题之外，是实现一个传统的像 GCC、Free Pascal 和 FreeBASIC 那样的静态编译器，还是实现一个解释器或 JIT 形式的虚拟机，流行编程语言具体实现的社区的观点常常两极分化。语言具体实现同时支持上面两种方式是很少见的，就算他们真这么做了，也极少有共享的代码。
