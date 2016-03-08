@@ -18,10 +18,10 @@
 
 ## 11.1. A Quick Introduction to Classical Compiler Design / 经典编译器设计简介
 
-> The most popular design for a traditional static compiler (like most C compilers) is the three phase design whose major components are the front end, the optimizer and the back end ([Figure 11.1](#three-phase-components)). The front end parses source code, checking it for errors, and builds a language-specific Abstract Syntax Tree (AST) to represent the input code. The AST is optionally converted to a new representation for optimization, and the optimizer and back end are run on the code.
+> The most popular design for a traditional static compiler (like most C compilers) is the three phase design whose major components are the front end, the optimizer and the back end ([Figure 11.1](#user-content-img-11-1)). The front end parses source code, checking it for errors, and builds a language-specific Abstract Syntax Tree (AST) to represent the input code. The AST is optionally converted to a new representation for optimization, and the optimizer and back end are run on the code.
 
-三段式设计在传统静态编译器中最为流行（比如大多数 C 编译器），它的主要组件是前端、优化器和后端（[图 11.1](#three-phase-components)）。前端分析源代码，检查错误并构建针对该语言的抽象语法树来表示输入的源代码。抽象语法树可以为优化而进一步转换成新的表示方式，然后让优化器和后端处理这段新代码。
+三段式设计在传统静态编译器中最为流行（比如大多数 C 编译器），它的主要组件是前端、优化器和后端（[图 11.1](#user-content-img-11-1)）。前端分析源代码，检查错误并构建针对该语言的抽象语法树来表示输入的源代码。抽象语法树可以为优化而进一步转换成新的表示方式，然后让优化器和后端处理这段新代码。
 
 ![three-phase-components](http://aosabook.org/images/llvm/SimpleCompiler.png)
 
-<span id="three-phase-components">图 11.1</span>: 三段式编译器的主要部件
+<a name="img-11-1">图 11.1</a>: 三段式编译器的主要部件
