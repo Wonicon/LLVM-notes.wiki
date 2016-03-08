@@ -22,9 +22,9 @@
 
 三段式设计在传统静态编译器中最为流行（比如大多数 C 编译器），它的主要组件是前端、优化器和后端（[图 11.1](#user-content-img-11-1)）。前端分析源代码，检查错误并构建针对该语言的抽象语法树来表示输入的源代码。抽象语法树可以为优化而进一步转换成新的表示方式，然后让优化器和后端处理这段新代码。
 
-![three-phase-components](http://aosabook.org/images/llvm/SimpleCompiler.png)
-
 <a name="img-11-1">图 11.1</a>: 三段式编译器的主要部件
+
+![three-phase-components](http://aosabook.org/images/llvm/SimpleCompiler.png)
 
 > The optimizer is responsible for doing a broad variety of transformations to try to improve the code's running time, such as eliminating redundant computations, and is usually more or less independent of language and target. The back end (also known as the code generator) then maps the code onto the target instruction set. In addition to making correct code, it is responsible for generating good code that takes advantage of unusual features of the supported architecture. Common parts of a compiler back end include instruction selection, register allocation, and instruction scheduling.
 
@@ -40,6 +40,6 @@
 
 当编译器希望支持多种语言或目标架构时，经典的三段设计的价值就凸显出来了。如果编译器在优化器中使用通用代码表示，那么就能为任何语言编写前端，为任何目标编写后端，只要它们能转化到通用代码或者由通用代码生成，如[图 11.2](#user-content-img-11-2)所示。
 
-![retargetability](http://aosabook.org/images/llvm/RetargetableCompiler.png)
-
 <a name="img-11-2">图 11-2</a> : Retargetablity
+
+![retargetability](http://aosabook.org/images/llvm/RetargetableCompiler.png)
