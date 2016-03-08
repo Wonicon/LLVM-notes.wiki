@@ -22,6 +22,6 @@
 
 三段式设计在传统静态编译器中最为流行（比如大多数 C 编译器），它的主要组件是前端、优化器和后端（[图 11.1](#three-phase-components)）。前端分析源代码，检查错误并构建针对该语言的抽象语法树来表示输入的源代码。抽象语法树可以为优化而进一步转换成新的表示方式，然后让优化器和后端处理这段新代码。
 
-![img](http://aosabook.org/images/llvm/SimpleCompiler.png)
+![three-phase-components](http://aosabook.org/images/llvm/SimpleCompiler.png)
 
 <span id="three-phase-components">图 11.1</span>: 三段式编译器的主要部件
