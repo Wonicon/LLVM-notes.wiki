@@ -10,4 +10,4 @@
 
 > Beyond the composition of the compiler itself, the communities surrounding popular language implementations were usually strongly polarized: an implementation usually provided either a traditional static compiler like GCC, Free Pascal, and FreeBASIC, or it provided a runtime compiler in the form of an interpreter or Just-In-Time (JIT) compiler. It was very uncommon to see language implementation that supported both, and if they did, there was usually very little sharing of code.
 
-除了编译器本身的组合问题之外，是实现一个传统的像 GCC、Free Pascal 和 FreeBASIC 那样的静态编译器，还是实现一个解释器或 JIT 形式的虚拟机，流行编程语言具体实现的社区的观点常常两极分化。语言具体实现同时支持上面两种方式是很少见的，就算他们真这么做了，也极少有共享的代码。
+除了编译器本身的组合问题之外，对于一个具体实现是提供一个像 GCC、Free Pascal 和 FreeBASIC 那样传统的静态编译器，还是实现一个解释器或 JIT 形式的虚拟机，流行编程语言具体实现的社区的观点常常两极分化。很少有语言具体实现同时支持上面两种方式，就算他们真这么做了，也几乎没有共享的代码。
