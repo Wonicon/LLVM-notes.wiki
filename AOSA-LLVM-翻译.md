@@ -126,3 +126,7 @@ unsigned add2(unsigned a, unsigned b) {
   return add2(a-1, b+1);
 }
 ```
+
+> As you can see from this example, LLVM IR is a low-level RISC-like virtual instruction set. Like a real RISC instruction set, it supports linear sequences of simple instructions like add, subtract, compare, and branch. These instructions are in three address form, which means that they take some number of inputs and produce a result in a different register.<sup>5</sup> LLVM IR supports labels and generally looks like a weird form of assembly language.
+
+从这个例子可以看出，LLVM IR 是一个底层的 RISC 风格的虚拟指令集。就像真实的 RISC 指令集一样，它支持简单指令如加法、减法、比较和分支的顺序执行。这些指令采用三地址形式，即它们接受一些输入并在另一个不同的寄存器产生一个输出。<sup>5</sup> LLVM IR 支持标签并且看起来基本就是一种格式古怪的汇编语言。
