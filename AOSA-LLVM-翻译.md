@@ -88,7 +88,7 @@ GCC 的部分功能不能作为库加以复用的原因有很多：肆意使用�
 
 暂时忘记历史背景，我们来深入 LLVM 内部：其设计最重要的层面是 LLVM 中间表示形式 (Intermediate Representation, IR)，这是 LLVM 在编译器中表示代码的形式。LLVM IR 能够支持中等水平的分析和转换，你能在编译器的优化器中找到对应的部分。它在设计时包含了很多独特的想法，包括支持运行时优化、过程间优化、全程序分析以及激进的重构变换等等。然而，LLVM IR 最重要的层面是它自身是有明确语义的语言。这里有一个简单的 `.ll` 文件来具体说明这一点：
 
-```
+```llvm
 define i32 @add1(i32 %a, i32 %b) {
 entry:
   %tmp1 = add i32 %a, %b
@@ -108,5 +108,21 @@ recurse:
 
 done:
   ret i32 %b
+}
+```
+
+> This LLVM IR corresponds to this C code, which provides two different ways to add integers:
+
+这段 LLVM IR 对应下面这段 C 代码，这份代码实现了两种做整数加法的方法：
+
+```c
+unsigned add1(unsigned a, unsigned b) {
+  return a+b;
+}
+
+// Perhaps not the most efficient way to add two numbers.
+unsigned add2(unsigned a, unsigned b) {
+  if (a == 0) return b;
+  return add2(a-1, b+1);
 }
 ```
