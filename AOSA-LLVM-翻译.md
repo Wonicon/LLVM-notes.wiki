@@ -130,3 +130,7 @@ unsigned add2(unsigned a, unsigned b) {
 > As you can see from this example, LLVM IR is a low-level RISC-like virtual instruction set. Like a real RISC instruction set, it supports linear sequences of simple instructions like add, subtract, compare, and branch. These instructions are in three address form, which means that they take some number of inputs and produce a result in a different register.<sup>5</sup> LLVM IR supports labels and generally looks like a weird form of assembly language.
 
 从这个例子可以看出，LLVM IR 是一个底层的 RISC 风格的虚拟指令集。就像真实的 RISC 指令集一样，它支持简单指令如加法、减法、比较和分支的顺序执行。这些指令采用三地址形式，即它们接受一些输入并在另一个不同的寄存器产生一个输出。<sup>5</sup> LLVM IR 支持标签并且看起来基本就是一种格式古怪的汇编语言。
+
+> Unlike most RISC instruction sets, LLVM is strongly typed with a simple type system (e.g., `i32` is a 32-bit integer, `i32**` is a pointer to pointer to 32-bit integer) and some details of the machine are abstracted away. For example, the calling convention is abstracted through call and ret instructions and explicit arguments. Another significant difference from machine code is that the LLVM IR doesn't use a fixed set of named registers, it uses an infinite set of temporaries named with a % character.
+
+不同于大多树的 RISC 指令集，LLVM 是强类型的，它有一个简单的类型系统（比如，`i32` 是一个 32 位的整型，`i32**` 是一个指向 32 位整型的指针），并且与机器相关的细节都被屏蔽了。例如，调用规约以 `call` 和 `ret` 以及显式的参数列表的形式抽象地表示。另一个重要的不同于机器码的地方是 LLVM IR 并不使用固定数量的具名寄存器，而是使用无限的临时寄存器，它们的名字都含有 % 字符。
