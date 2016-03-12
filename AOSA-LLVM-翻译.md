@@ -144,3 +144,15 @@ unsigned add2(unsigned a, unsigned b) {
 编译器的中间表示形式十分有趣，因为它为优化器提供了一个完美世界：不想编译器的前端和后端，优化器并不被特定源语言或目标机器所限制。但是另一方面，中间表示形式必须同时考虑到前端和后端：它要让前端能够容易地生成，并且要有一定的可读性，使得针对真实目标的重要优化能够实施。
 
 ### 11.3.1. Writing an LLVM IR Optimization / 编写 LLVM IR 的优化策略
+
+> To give some intuition for how optimizations work, it is useful to walk through some examples. There are lots of different kinds of compiler optimizations, so it is hard to provide a recipe for how to solve an arbitrary problem. That said, most optimizations follow a simple three-part structure:
+
+观察一些具体的例子，有助于对优化的工作原理有一个直观的认识。编译器可以做很多种优化，所以很难给出一个通解。也就是说，大多数优化遵循下面三步流程：
+
+> - Look for a pattern to be transformed.
+> - Verify that the transformation is safe/correct for the matched instance.
+> - Do the transformation, updating the code.
+
+- 寻找要转换的模式。
+- 确认能安全正确地对找到实体进行转化。
+- 实施转换，更新代码。
