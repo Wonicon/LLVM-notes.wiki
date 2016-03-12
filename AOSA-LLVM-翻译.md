@@ -134,3 +134,7 @@ unsigned add2(unsigned a, unsigned b) {
 > Unlike most RISC instruction sets, LLVM is strongly typed with a simple type system (e.g., `i32` is a 32-bit integer, `i32**` is a pointer to pointer to 32-bit integer) and some details of the machine are abstracted away. For example, the calling convention is abstracted through call and ret instructions and explicit arguments. Another significant difference from machine code is that the LLVM IR doesn't use a fixed set of named registers, it uses an infinite set of temporaries named with a % character.
 
 不同于大多树的 RISC 指令集，LLVM 是强类型的，它有一个简单的类型系统（比如，`i32` 是一个 32 位的整型，`i32**` 是一个指向 32 位整型的指针），并且与机器相关的细节都被屏蔽了。例如，调用规约以 `call` 和 `ret` 以及显式的参数列表的形式抽象地表示。另一个重要的不同于机器码的地方是 LLVM IR 并不使用固定数量的具名寄存器，而是使用无限的临时寄存器，它们的名字都含有 % 字符。
+
+> Beyond being implemented as a language, LLVM IR is actually defined in three isomorphic forms: the textual format above, an in-memory data structure inspected and modified by optimizations themselves, and an efficient and dense on-disk binary "bitcode" format. The LLVM Project also provides tools to convert the on-disk format from text to binary: llvm-as assembles the textual .ll file into a .bc file containing the bitcode goop and llvm-dis turns a .bc file into a .ll file.
+
+不仅仅作为一门语言来实现，LLVM IR 事实上有三种同构的形式：上述的文本格式，一种内存数据结构，在优化过程中分析和修改，以及一种存储在磁盘上的密集的二进制格式，叫做 "bitcode"。LLVM 项目同时提供工具，将文本格式转换到二进制格式：llvm-as。它将文本格式的 `.ll` 文件汇编成 `.bc` 文件，`.bc` 文件中包含所谓的 bitcode。llvm-dis 则将 `.bc` 文件反汇编成 `.ll` 文件。
