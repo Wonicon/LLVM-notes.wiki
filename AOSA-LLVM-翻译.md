@@ -171,3 +171,25 @@ unsigned add2(unsigned a, unsigned b) {
 %example3 = sub i32 %tmp, %c
 ⋮    ⋮    ⋮
 ```
+
+> For these sorts of "peephole" transformations, LLVM provides an instruction simplification interface that is used as utilities by various other higher level transformations. These particular transformations are in the `SimplifySubInst` function and look like this:
+
+对于这类窥孔优化，LLVM 提供了指令化简接口，作为其他各种各样的高级变换的工具。这些细小的变换在 `SimplifySubInst` 函数中，形式如下：
+
+```c++
+// X - 0 -> X
+if (match(Op1, m_Zero()))
+  return Op0;
+
+// X - X -> 0
+if (Op0 == Op1)
+  return Constant::getNullValue(Op0->getType());
+
+// (X*2) - X -> X
+if (match(Op0, m_Mul(m_Specific(Op1), m_ConstantInt<2>())))
+  return Op1;
+
+…
+
+return 0;  // Nothing matched, return null to indicate no transformation.
+```
