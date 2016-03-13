@@ -156,3 +156,18 @@ unsigned add2(unsigned a, unsigned b) {
 - 寻找要转换的模式。
 - 确认能安全正确地对找到实体进行转化。
 - 实施转换，更新代码。
+
+> The most trivial optimization is pattern matching on arithmetic identities, such as: for any integer `X`, `X-X` is 0, `X-0` is `X`, `(X*2)-X` is `X`. The first question is what these look like in LLVM IR. Some examples are:
+
+最简单的优化是数学恒等式的模式匹配，比如：对任意整数 `X` ， `X - X` 即 0 ， `X - 0` 即 `X` ， `（X * 2) - X` 即 `X` 。首当其冲的问题是这些在 LLVM IR 下长什么样。下面是一些例子：
+
+```llvm
+⋮    ⋮    ⋮
+%example1 = sub i32 %a, %a
+⋮    ⋮    ⋮
+%example2 = sub i32 %b, 0
+⋮    ⋮    ⋮
+%tmp = mul i32 %c, 2
+%example3 = sub i32 %tmp, %c
+⋮    ⋮    ⋮
+```
