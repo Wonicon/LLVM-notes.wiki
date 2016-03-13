@@ -212,7 +212,7 @@ for (BasicBlock::iterator I = BB->begin(), E = BB->end(); I != E; ++I)
 
 这份代码简单地遍历基本块中的所有指令，检查是否发生化简。如果发生了（因为 `SimplifyInstruction` 返回了非空指针），它使用 `replaceAllUsesWith` 方法，用简化的形式去更新代码中所有使用这个可化简操作的地方。
 
-### 11.4. LLVM's Implementation of Three-Phase Design / LLVM 的三段式设计实现
+## 11.4. LLVM's Implementation of Three-Phase Design / LLVM 的三段式设计实现
 
 > In an LLVM-based compiler, a front end is responsible for parsing, validating and diagnosing errors in the input code, then translating the parsed code into LLVM IR (usually, but not always, by building an AST and then converting the AST to LLVM IR). This IR is optionally fed through a series of analysis and optimization passes which improve the code, then is sent into a code generator to produce native machine code, as shown in [Figure 11.3](#user-content-img-11-3). This is a very straightforward implementation of the three-phase design, but this simple description glosses over some of the power and flexibility that the LLVM architecture derives from LLVM IR.
 
@@ -221,3 +221,6 @@ for (BasicBlock::iterator I = BB->begin(), E = BB->end(); I != E; ++I)
 <a name="img-11-3">图 11-3</a> : LLVM 的三段式设计实现
 
 ![LLVM-Impl](http://aosabook.org/images/llvm/LLVMCompiler1.png)
+
+### 11.4.1. LLVM IR is a Complete Code Representation / LLVM IR 是一个完备的代码表示
+
