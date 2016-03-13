@@ -200,7 +200,7 @@ return 0;  // Nothing matched, return null to indicate no transformation.
 
 > Together, these three cases are all pattern matched and the function returns the replacement if it can, or a null pointer if no replacement is possible. The caller of this function (`SimplifyInstruction`) is a dispatcher that does a switch on the instruction opcode, dispatching to the per-opcode helper functions. It is called from various optimizations. A simple driver looks like this:
 
-这三个情形都是被匹配后返回替换内容，如果没有就返回空指针。这个函数的调用者（`SimplifyInstruction`)是一个分派器，它根据指令的操作码，转发到对应操作码的辅助函数。它在各种各样的优化场景下被调用。下面是它的使用方法：
+这三个情形都是被匹配后返回替换内容，如果没有就返回空指针。这个函数的调用者（`SimplifyInstruction`）是一个分派器，它根据指令的操作码，转发到对应操作码的辅助函数。它在各种各样的优化场景下被调用。下面是它的使用方法：
 
 ```c++
 for (BasicBlock::iterator I = BB->begin(), E = BB->end(); I != E; ++I)
@@ -213,3 +213,11 @@ for (BasicBlock::iterator I = BB->begin(), E = BB->end(); I != E; ++I)
 这份代码简单地遍历基本块中的所有指令，检查是否发生化简。如果发生了（因为 `SimplifyInstruction` 返回了非空指针），它使用 `replaceAllUsesWith` 方法，用简化的形式去更新代码中所有使用这个可化简操作的地方。
 
 ### 11.4. LLVM's Implementation of Three-Phase Design / LLVM 的三段式设计实现
+
+> In an LLVM-based compiler, a front end is responsible for parsing, validating and diagnosing errors in the input code, then translating the parsed code into LLVM IR (usually, but not always, by building an AST and then converting the AST to LLVM IR). This IR is optionally fed through a series of analysis and optimization passes which improve the code, then is sent into a code generator to produce native machine code, as shown in [Figure 11.3](#user-content-img-11-3). This is a very straightforward implementation of the three-phase design, but this simple description glosses over some of the power and flexibility that the LLVM architecture derives from LLVM IR.
+
+在基于 LLVM 的编译器中，前端负责对输入代码进行语法分析，语义验证和错误诊断，然后把分析后的代码翻译成 LLVM IR （通常是构造 AST 然后将 AST 转换成 LLVM IR，但不一定）。中间代码可以经过送入一系列分析和优化流程得到改进，然后传入代码生成器，产生本地机器码，如[图 11.3](#user-content-img-11-3)所示的那样。这是三段式设计的直观实现，但是这种泛泛的描述掩盖了 LLVM 架构从 LLVM IR 所衍生出来的强大功能和灵活性。
+
+<a name=“img-11-3">图 11-3</a> : LLVM 的三段式设计实现
+
+![LLVM-Impl](http://aosabook.org/images/llvm/LLVMCompiler1.png)
