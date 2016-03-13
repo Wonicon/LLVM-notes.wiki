@@ -208,3 +208,6 @@ for (BasicBlock::iterator I = BB->begin(), E = BB->end(); I != E; ++I)
     I->replaceAllUsesWith(V);
 ```
 
+> This code simply loops over each instruction in a block, checking to see if any of them simplify. If so (because `SimplifyInstruction` returns non-null), it uses the `replaceAllUsesWith` method to update anything in the code using the simplifiable operation with the simpler form.
+
+这份代码简单地遍历基本块中的所有指令，检查是否发生化简。如果发生了（因为 `SimplifyInstruction` 返回了非空指针），它使用 `replaceAllUsesWith` 方法，用简化的形式去更新代码中所有使用这个可化简操作的地方。
