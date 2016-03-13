@@ -218,6 +218,6 @@ for (BasicBlock::iterator I = BB->begin(), E = BB->end(); I != E; ++I)
 
 在基于 LLVM 的编译器中，前端负责对输入代码进行语法分析，语义验证和错误诊断，然后把分析后的代码翻译成 LLVM IR （通常是构造 AST 然后将 AST 转换成 LLVM IR，但不一定）。中间代码可以经过送入一系列分析和优化流程得到改进，然后传入代码生成器，产生本地机器码，如[图 11.3](#user-content-img-11-3)所示的那样。这是三段式设计的直观实现，但是这种泛泛的描述掩盖了 LLVM 架构从 LLVM IR 所衍生出来的强大功能和灵活性。
 
-<a name=“img-11-3">图 11-3</a> : LLVM 的三段式设计实现
+<a name="img-11-3">图 11-3</a> : LLVM 的三段式设计实现
 
 ![LLVM-Impl](http://aosabook.org/images/llvm/LLVMCompiler1.png)
