@@ -197,3 +197,14 @@ return 0;  // Nothing matched, return null to indicate no transformation.
 > In this code, Op0 and Op1 are bound to the left and right operands of an integer subtract instruction (importantly, these identities don't necessarily hold for IEEE floating point!). LLVM is implemented in C++, which isn't well known for its pattern matching capabilities (compared to functional languages like Objective Caml), but it does offer a very general template system that allows us to implement something similar. The `match` function and the `m_` functions allow us to perform declarative pattern matching operations on LLVM IR code. For example, the `m_Specific` predicate only matches if the left hand side of the multiplication is the same as Op1.
 
 在这份代码中，Op0 和 Op1 分别绑定了整数减法指令的左右操作数（需要注意，这些恒等式对 IEEE 浮点数不一定成立）。LLVM 用 C++ 实现，C++ 并不以模式匹配能力见长（与 OCaml 这类函数式语言相比的话），但是它提供了非常泛化的模板系统，这使得我们能够实现类似（模式匹配）的东西。`match` 函数和 `m_` 开头的函数使得我们能以声明式的风格，对 LLVM IR 进行模式匹配。例如，`m_Specific` 谓词只有在乘法的左操作数与 Op1 提供的情况下才会匹配到。
+
+> Together, these three cases are all pattern matched and the function returns the replacement if it can, or a null pointer if no replacement is possible. The caller of this function (`SimplifyInstruction`) is a dispatcher that does a switch on the instruction opcode, dispatching to the per-opcode helper functions. It is called from various optimizations. A simple driver looks like this:
+
+这三个情形都是被匹配后返回替换内容，如果没有就返回空指针。这个函数的调用者（`SimplifyInstruction`)是一个分派器，它根据指令的操作码，转发到对应操作码的辅助函数。它在各种各样的优化场景下被调用。下面是它的使用方法：
+
+```c++
+for (BasicBlock::iterator I = BB->begin(), E = BB->end(); I != E; ++I)
+  if (Value *V = SimplifyInstruction(I))
+    I->replaceAllUsesWith(V);
+```
+
