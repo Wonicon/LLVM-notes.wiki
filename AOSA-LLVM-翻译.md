@@ -356,3 +356,5 @@ def NOT32r : I<0xF7, MRM2r,
 > Besides being a generally elegant design, modularity provides clients of the LLVM libraries with several interesting capabilities. These capabilities stem from the fact that LLVM provides functionality, but lets the client decide most of the policies on how to use it.
 
 除了设计的通用优雅，模块化使得使用 LLVM 库的客户端具有一些有趣的功能。这些功能衍生自一个事实，即 LLVM 虽然提供功能，但是允许客户端决定使用这些功能的策略
+
+### 11.6.1. Choosing When and Where Each Phase Runs / 选择每个阶段执行的时间和位置
