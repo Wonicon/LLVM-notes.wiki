@@ -334,6 +334,11 @@ def NOT32r : I<0xF7, MRM2r,
                [(set GR32:$dst, (not GR32:$src))]>;
 ```
 
+> This definition says that NOT32r is an instruction (it uses the `I` tblgen class), specifies encoding information (`0xF7`, `MRM2r`), specifies that it defines an "output" 32-bit register `$dst` and has a 32-bit register "input" named `$src` (the `GR32` register class defined above defines which registers are valid for the operand), specifies the assembly syntax for the instruction (using the `{}` syntax to handle both AT&T and Intel syntax), specifies the effect of the instruction and provides the pattern that it should match on the last line. The "let" constraint on the first line tells the register allocator that the input and output register must be allocated to the same physical register.
+
+这个定义说明 NOT32r 是一条指令（它使用 tblgen 的类 `I`），规定了编码信息（`0xF7`，`MRM2r`），它定义了一个 32 位寄存器输出 `$dst` 并且有一个 32 位寄存器输入叫做 `$src` （上面定义的 `GR32` 寄存器类规定了适用于操作数的寄存器类型），规定了指令的汇编语法（使用 `{}` 语法来处理 AT&T 和 Intel 语法），规定了指令的效果并且在最后一样提供了应满足的格式。第一行的 "let" 约束告诉寄存器分配器输入和输出寄存器必须被分配到同一个物理寄存器上（~~寄存器重命名你怕不怕~~）。
+
+
 > This definition is a very dense description of the instruction, and the common LLVM code can do a lot with information derived from it (by the tblgen tool). This one definition is enough for instruction selection to form this instruction by pattern matching on the input IR code for the compiler. It also tells the register allocator how to process it, is enough to encode and decode the instruction to machine code bytes, and is enough to parse and print the instruction in a textual form. These capabilities allow the x86 target to support generating a stand-alone x86 assembler (which is a drop-in replacement for the "gas" GNU assembler) and disassemblers from the target description as well as handle encoding the instruction for the JIT.
 
 这个定义是对这条指令的非常浓缩的描述，并且通用的 LLVM 代码可以根据其产生的信息做很多事情（通过 `tblgen` 工具）。一个这样的定义足以让指令选择通过匹配中间代码来生成这条指令。它也告知了寄存器分配器如何处理这条指令，足以用来编码指令及将指令解码到机器码，足以用来分析和打印出指令的文本形式。这些能力使得 x86 目标平台能够从目标描述中产生独立的汇编器（"gas" GNU 汇编器的取代者）和反汇编器，同时能处理 JIT 的指令编码(?)。
