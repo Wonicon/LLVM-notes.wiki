@@ -352,3 +352,7 @@ def NOT32r : I<0xF7, MRM2r,
 尽管致力于尽可能多地往 `.td` 文件中写入目标信息，并保持一个优雅的声明形式，我们仍不能知道所有信息。作为替代，我们要求目标作者为各种支撑过程编写一些 C++ 代码，并自行实现他们需要的目标专用过程（像 `X86FloatingPoint.cpp`，它处理 x87 浮点栈）。在 LLVM 持续支持新的目标的同时，增加 `.td` 文件所能表达的目标也越来越重要。我们持续增强 `.td` 文件的表达能力来保证这点。这样的好处是随着时间前进，为 LLVM 编写目标也越来越容易。
 
 ## 11.6. Interesting Capabilities Provided by a Modular Design / 模块化设计带来的有趣功能
+
+> Besides being a generally elegant design, modularity provides clients of the LLVM libraries with several interesting capabilities. These capabilities stem from the fact that LLVM provides functionality, but lets the client decide most of the policies on how to use it.
+
+除了设计的通用优雅，模块化使得使用 LLVM 库的客户端具有一些有趣的功能。这些功能衍生自一个事实，即 LLVM 虽然提供功能，但是允许客户端决定使用这些功能的策略
