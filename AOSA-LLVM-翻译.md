@@ -350,3 +350,5 @@ def NOT32r : I<0xF7, MRM2r,
 > While we aim to get as much target information as possible into the `.td` files in a nice declarative form, we still don't have everything. Instead, we require target authors to write some C++ code for various support routines and to implement any target specific passes they might need (like `X86FloatingPoint.cpp`, which handles the x87 floating point stack). As LLVM continues to grow new targets, it becomes more and more important to increase the amount of the target that can be expressed in the `.td` file, and we continue to increase the expressiveness of the `.td` files to handle this. A great benefit is that it gets easier and easier write targets in LLVM as time goes on.
 
 尽管致力于尽可能多地往 `.td` 文件中写入目标信息，并保持一个优雅的声明形式，我们仍不能知道所有信息。作为替代，我们要求目标作者为各种支撑过程编写一些 C++ 代码，并自行实现他们需要的目标专用过程（像 `X86FloatingPoint.cpp`，它处理 x87 浮点栈）。在 LLVM 持续支持新的目标的同时，增加 `.td` 文件所能表达的目标也越来越重要。我们持续增强 `.td` 文件的表达能力来保证这点。这样的好处是随着时间前进，为 LLVM 编写目标也越来越容易。
+
+## 11.6. Interesting Capabilities Provided by a Modular Design / 模块化设计带来的有趣功能
