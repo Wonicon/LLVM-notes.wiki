@@ -322,3 +322,14 @@ def GR32 : RegisterClass<[i32], 32,
    R8D, R9D, R10D, R11D, R14D, R15D, R12D, R13D]> { … }
 ```
 
+> This definition says that registers in this class can hold 32-bit integer values ("i32"), prefer to be 32-bit aligned, have the specified 16 registers (which are defined elsewhere in the .td files) and have some more information to specify preferred allocation order and other things. Given this definition, specific instructions can refer to this, using it as an operand. For example, the "complement a 32-bit register" instruction is defined as:
+
+这个定义描述了这个类里的寄存器可以存储 32 位整型数（"i32"），期望按 32 位对齐，有专用的 16 位寄存器（定义在另一个 `.td` 文件中）并且有一些额外信息来规定偏好的分配顺序，以及其它一些内容。有了这个定义，专用指令能够使用它作为寄存器操作数。比如，"complement a 32-bit register"（对 32 位寄存器取补）定义如下：
+
+```
+let Constraints = "$src = $dst" in
+def NOT32r : I<0xF7, MRM2r,
+               (outs GR32:$dst), (ins GR32:$src),
+               "not{l}\t$dst",
+               [(set GR32:$dst, (not GR32:$src))]>;
+```
